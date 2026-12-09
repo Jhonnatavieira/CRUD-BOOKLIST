@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booklist - Jhonnatavieira</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="mx-4">
+        <nav class="navbar bg-1 fg-2 mx-3 my-2">
+            <div>
+                <div class="container-fluid">
+                    <a class="navbar-brand logo" href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
+                            class="bi bi-book" viewBox="0 0 16 16">
+                            <path
+                                d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783" />
+                        </svg>
+                        Booklist
+                    </a>
+                </div>
+                <span class="under-logo">
+                    por Jhonnata Vieira
+                </span>
+            </div>
+            <div>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://github.com/Jhonnatavieira/CRUD-BOOKLIST"
+                            target="about_blank">Docs</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-4"></div>
+                    <div class="col-4">
+                        <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Harry Potter..."
+                                aria-label="Search" />
+                            <button class="btn-outline theme-primary" type="submit">Pesquisar</button>
+                        </form>
+                    </div>
+                    <div class="col-4">
+                        <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog"
+                            data-bs-target="#bookDialog">
+                            Adicionar livro
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">id</th>
+                                    <th scope="col">Titulo</th>
+                                    <th scope="col">Autor</th>
+                                    <th scope="col">Ano Publicação</th>
+                                    <th scope="col">Gênero</th>
+                                    <th scope="col">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableOfBooks"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <dialog class="dialog" id="bookDialog" aria-labelledby="bookDialog">
+            <form id="bookForm">
+
+                <div class="dialog-header">
+                    <h1 class="dialog-title fs-lg fw-bold" id="exampleDialogLabel">Cadastrar livro</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                </div>
+                <div class="dialog-body">
+
+                    <label for="bookNameInput" class="form-label">Nome do livro</label>
+                    <input type="text" class="form-control" id="bookNameInput" required placeholder="Harry Potter...">
+
+                    <label for="bookAuthorInput" class="form-label">Autor</label>
+                    <input type="text" class="form-control" id="bookAuthorInput" required placeholder="J.K">
+
+                    <label for="bookYearInput" class="form-label">Ano de publicação</label>
+                    <input type="number" class="form-control" id="bookYearInput" required placeholder="2026...">
+
+                    <label class="form-label" for="bookGenreInput">Genero</label>
+                    <div class="combobox" data-bs-toggle="combobox" data-bs-name="Genre">
+                        <input class="form-control combobox-input" id="bookGenreInput"
+                            placeholder="Selecione o Genero">
+                    </div>
+                    <div class="menu" aria-label="Generos">
+                        <button class="menu-item" type="button" data-bs-value="action">Ação</button>
+                        <button class="menu-item" type="button" data-bs-value="fantasy">Fantasia</button>
+                        <button class="menu-item" type="button" data-bs-value="mistery">Misterio</button>
+                    </div>
+
+                    <label for="bookDescriptionTextarea" class="form-label">Descrição</label>
+                    <textarea class="form-control" id="bookDescriptionTextarea" rows="4"></textarea>
+
+                </div>
+                <div class="dialog-footer">
+                    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Fechar</button>
+                    <button class="btn-solid theme-primary" type="submit">Cadastrar livro</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+
+<script src="src/main.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
+
+</html>
