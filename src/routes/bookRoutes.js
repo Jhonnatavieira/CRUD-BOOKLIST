@@ -37,10 +37,12 @@ router.post('/api/book', async (req, res) => {
     res.status(201).json({id: result.lastID});
 });
 
-router.put('/api/book', async (req, res) => {
-    const { id, title, author, description, publication_year, genre } = req.body;
+router.put('/api/book/:id', async (req, res) => {
+    const { id } = req.params;
 
-    if (!id, !title || !author || !description || !publication_year || !genre) {
+    const { title, author, description, publication_year, genre } = req.body;
+
+    if ( !title || !author || !description || !publication_year || !genre) {
         return res.status(400).json({ error: 'All fields are required' })
     }
 
