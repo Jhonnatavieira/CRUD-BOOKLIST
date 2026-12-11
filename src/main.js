@@ -23,7 +23,25 @@ bookForm.addEventListener("submit", async function (e) {
 });
 
 // edit form
+editBookForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
 
+    const id  = editBookForm.dataset.id;
+
+    const formData = new FormData(editBookForm);
+
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        const result = await updateBook(id, data)
+
+        console.log("Book updated successfully:", result);
+
+    } catch (error) {
+        console.log(error);
+    }
+
+})
 
 tableOfBooks.addEventListener("click", async function (e) {
     const button = e.target.closest("button[data-action");
@@ -36,6 +54,8 @@ tableOfBooks.addEventListener("click", async function (e) {
 
         try {
             const book = await getBookById(id);
+
+            editBookForm.dataset.id = book.id;
 
             document.querySelector("#editBookNameInput").value = book.title
             document.querySelector("#editBookAuthorInput").value = book.author
@@ -168,6 +188,25 @@ async function getBookById(id) {
         throw error;        
     }
 };
+
+async function updateBook(id, data) {
+    try {
+        const response = await fetch(`http://localhost:3000/api/book/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        
+        const result = await response.json();
+
+        return result;
+    } catch (error) {
+        console.log("Failed to update the book: " + error);
+        throw error; 
+    }
+}
 
 
 loadBooks();
