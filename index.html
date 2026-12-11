@@ -85,28 +85,30 @@
                 </div>
                 <div class="dialog-body">
 
-                    <label for="bookNameInput" class="form-label">Nome do livro</label>
-                    <input type="text" class="form-control" id="bookNameInput" required placeholder="Harry Potter...">
+                    <label for="bookNameInput" class="form-label">Titulo do livro</label>
+                    <input type="text" class="form-control" id="bookNameInput" name="title" required placeholder="Harry Potter...">
 
                     <label for="bookAuthorInput" class="form-label">Autor</label>
-                    <input type="text" class="form-control" id="bookAuthorInput" required placeholder="J.K">
+                    <input type="text" class="form-control" id="bookAuthorInput" name="author" required placeholder="J.K">
 
                     <label for="bookYearInput" class="form-label">Ano de publicação</label>
-                    <input type="number" class="form-control" id="bookYearInput" required placeholder="2026...">
+                    <input type="number" class="form-control" id="bookYearInput" name="publication_year" required placeholder="2026...">
 
                     <label class="form-label" for="bookGenreInput">Genero</label>
                     <div class="combobox" data-bs-toggle="combobox" data-bs-name="Genre">
-                        <input class="form-control combobox-input" id="bookGenreInput"
+                        <input class="form-control combobox-input" id="bookGenreInput" name="genre"
                             placeholder="Selecione o Genero">
                     </div>
+
+                    <!-- ComboBox options -->
                     <div class="menu" aria-label="Generos">
                         <button class="menu-item" type="button" data-bs-value="action">Ação</button>
                         <button class="menu-item" type="button" data-bs-value="fantasy">Fantasia</button>
-                        <button class="menu-item" type="button" data-bs-value="mistery">Misterio</button>
+                        <button class="menu-item" type="button" data-bs-value="mystery">Misterio</button>
                     </div>
 
                     <label for="bookDescriptionTextarea" class="form-label">Descrição</label>
-                    <textarea class="form-control" id="bookDescriptionTextarea" rows="4"></textarea>
+                    <textarea class="form-control" id="bookDescriptionTextarea" name="description" rows="4"></textarea>
 
                 </div>
                 <div class="dialog-footer">
