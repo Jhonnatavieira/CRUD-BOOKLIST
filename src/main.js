@@ -1,5 +1,6 @@
 const bookForm = document.querySelector("#bookForm");
 const editBookForm = document.querySelector("#editBookForm")
+const deleteBookForm = document.querySelector("#deleteBookForm")
 
 const tableOfBooks = document.querySelector("#tableOfBooks");
 
@@ -43,6 +44,21 @@ editBookForm.addEventListener("submit", async function (e) {
 
 })
 
+// delete form
+deleteBookForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const id  = deleteBookForm.dataset.id;
+
+    try {
+        const result = await deleteBook(id)
+        console.log("Book deleted successfully:", result);
+        
+    } catch (error) {
+        console.log(error);
+    }
+})
+
 tableOfBooks.addEventListener("click", async function (e) {
     const button = e.target.closest("button[data-action");
     if (!button) return;
@@ -62,6 +78,19 @@ tableOfBooks.addEventListener("click", async function (e) {
             document.querySelector("#editBookYearInput").value = book.publication_year
             document.querySelector("#editBookGenreInput").value = book.genre
             document.querySelector("#editBookDescriptionTextarea").value = book.description
+        } catch (error) {
+            console.log(error);
+        }
+        
+    }
+
+    if (action === "delete"){
+
+        try {
+            const book = await getBookById(id);
+            deleteBookForm.dataset.id = book.id;
+
+            document.querySelector("#bookName").innerHTML = book.title
         } catch (error) {
             console.log(error);
         }
@@ -150,7 +179,7 @@ async function loadBooks() {
                         </button>
 
                         <button 
-                            type="button" 
+                            type="button"
                             class="btn-solid theme-danger"
                             data-action = "delete"
                             data-id = "${book.id}"
@@ -198,6 +227,10 @@ async function updateBook(id, data) {
             },
             body: JSON.stringify(data)
         })
+
+        if (!response.ok) {
+            throw new Error("Failed updating book");
+        }
         
         const result = await response.json();
 
@@ -208,5 +241,23 @@ async function updateBook(id, data) {
     }
 }
 
+async function deleteBook(id){
+    try {
+        const response = await fetch(`http://localhost:3000/api/book/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+
+        if (!response.ok) {
+            throw new Error("Failed deleting book");
+        }
+
+    } catch (error) {
+        console.log("Failed to update the book: " + error);
+        throw error; 
+    }
+}
 
 loadBooks();
