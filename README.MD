@@ -30,3 +30,20 @@ npm run dev
 ```
 O servidor rodará em:
 http://localhost:3000 
+
+### Endpoints da API
+A API possui os seguintes endpoints:
+
+```
+GET /api/book → Lista todos os livro
+
+GET /api/book/:id → Busca um livro específico pelo ID
+
+GET /api/book/serch → Busca um livro específico pelo Titulo
+
+POST /api/book → Cria um novo livro
+
+PUT /api/book/:id → Atualiza um livro existente
+
+DELETE /api/book/:id → Remove um livro
+```
