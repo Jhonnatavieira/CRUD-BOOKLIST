@@ -53,7 +53,7 @@ router.put('/api/book/:id', async (req, res) => {
 
     const { title, author, description, publication_year, genre } = req.body;
 
-    if ( !title || !author || !description || !publication_year || !genre) {
+    if ( !title || !author || !publication_year || !genre) {
         return res.status(400).json({ error: 'All fields are required' })
     }
 
