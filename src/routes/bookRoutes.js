@@ -10,6 +10,17 @@ router.get('/api/book', async (req, res) => {
     res.json(books);
 });
 
+router.get("/api/book/search", async (req, res) => {
+    const db = await openDb();
+    const { title } = req.query;
+
+    const books = await db.all(
+        "SELECT * FROM book WHERE title LIKE ?", [`%${title}%`]
+    )
+
+    res.json(books);
+})
+
 router.get('/api/book/:id', async (req, res) => {
     const db  = await openDb();
     const book = await db.get('SELECT * FROM book WHERE id = ?', req.params.id);
